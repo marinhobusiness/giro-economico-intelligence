@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espírito Santo | Inteligência Imobiliária</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">Market Intelligence ES</div>
+            <h1>Monitor de Ativos Imobiliários</h1>
+            <p class="subtitle">Dados Estratégicos para Perícia, Gestão e Avaliação</p>
+        </header>
+
+        <main>
+            <div class="stats-grid">
+                <div class="card">
+                    <h3>Vitória / Venda</h3>
+                    <div class="value" id="price-vitoria">R$ 11.520</div>
+                    <div class="trend">↑ 24.3% Real</div>
+                </div>
+                <div class="card">
+                    <h3>Vila Velha / Venda</h3>
+                    <div class="value" id="price-vilavelha">R$ 8.640</div>
+                    <div class="trend">↑ 18.7% Real</div>
+                </div>
+                <div class="card">
+                    <h3>Benchmark SELIC</h3>
+                    <div class="value" id="selic-stat">11.25%</div>
+                    <div class="trend" style="color: #94a3b8">Meta de Atratividade</div>
+                </div>
+                <div class="card">
+                    <h3>Indice de Sharpe (ES)</h3>
+                    <div class="value" id="sharpe-stat">1.42</div>
+                    <div class="trend">Relação Risco/Retorno</div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+                <div class="info-panel">
+                    <div>
+                        <h2>Autoridade Técnica</h2>
+                        <p>Base fundamentada em <strong>FipeZap</strong>, <strong>Sinduscon-ES</strong> e indicadores
+                            oficiais do <strong>IBGE</strong>.</p>
+                        <br>
+                        <p>Utilize estes dados como base de pesquisa para laudos de avaliação seguindo a <strong>NBR
+                                14653</strong>.</p>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <small style="opacity: 0.7;">Próxima atualização automática:</small>
+                        <p><strong>01 de Maio, 2026</strong></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer
+            style="margin-top: 5rem; text-align: center; border-top: 1px solid var(--glass-border); padding-top: 2rem; color: var(--text-muted);">
+            <p><strong>Hub de Inteligência Imobiliária do Espírito Santo</strong></p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem;">Processamento automatizado via GitHub Actions & Kaggle API
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('mainChart').getContext('2d');
+
+        // Gradient for charts
+        const cyanGradient = ctx.createLinearGradient(0, 0, 0, 400);
+        cyanGradient.addColorStop(0, 'rgba(14, 165, 233, 0.4)');
+        cyanGradient.addColorStop(1, 'rgba(14, 165, 233, 0)');
+
+        const indigoGradient = ctx.createLinearGradient(0, 0, 0, 400);
+        indigoGradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
+        indigoGradient.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+        const mainChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                datasets: [{
+                    label: 'Vitória (R$/m²)',
+                    data: [10200, 10350, 10500, 10700, 10850, 11000, 11150, 11300, 11400, 11500, 11520, 11600],
+                    borderColor: '#0ea5e9',
+                    backgroundColor: cyanGradient,
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#0ea5e9'
+                }, {
+                    label: 'Vila Velha (R$/m²)',
+                    data: [7800, 7900, 8050, 8150, 8250, 8350, 8400, 8500, 8550, 8600, 8640, 8700],
+                    borderColor: '#6366f1',
+                    backgroundColor: indigoGradient,
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#6366f1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            color: '#e2e8f0',
+                            font: { family: 'Outfit', size: 14 },
+                            usePointStyle: true,
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#111827',
+                        titleFont: { family: 'Outfit', size: 16 },
+                        bodyFont: { family: 'Outfit', size: 14 },
+                        padding: 12,
+                        cornerRadius: 8,
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: {
+                            color: '#94a3b8',
+                            callback: (value) => 'R$ ' + value.toLocaleString()
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
